@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Примерочная профиля | BLACK RUSSIA</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            background-color: #18191a;
+            font-family: Arial, sans-serif;
+            color: #e4e6eb;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        /* Верхняя панель управления */
+        .control-panel {
+            background-color: #242526;
+            padding: 12px 20px;
+            text-align: center;
+            border-bottom: 1px solid #393838;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+        .control-panel label {
+            background-color: #d93838;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .control-panel label:hover { background-color: #b52b2b; }
+        .control-panel input[type="text"] {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #3a3b3c;
+            background: #18191a;
+            color: white;
+            width: 200px;
+            font-size: 13px;
+        }
+        .control-panel input[type="file"] { display: none; }
+
+        /* Шапка форума BLACK RUSSIA */
+        .br-navbar {
+            background-color: #18191a;
+            border-bottom: 2px solid #2d2e30;
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            width: 100%;
+        }
+        .br-logo-img {
+            height: 40px;
+            object-fit: contain;
+        }
+        .br-search-box {
+            background-color: #242526;
+            border: 1px solid #3a3b3c;
+            border-radius: 4px;
+            padding: 7px 14px;
+            color: #8c939d;
+            font-size: 13px;
+            width: 240px;
+        }
+
+        .br-sub-navbar {
+            background-color: #242526;
+            padding: 0 25px;
+            display: flex;
+            gap: 25px;
+            font-size: 13px;
+            color: #b0b3b8;
+            border-bottom: 1px solid #3a3b3c;
+            height: 42px;
+            align-items: center;
+            font-weight: bold;
+            width: 100%;
+            overflow-x: auto;
+        }
+        .br-sub-navbar div { white-space: nowrap; }
+        .br-sub-navbar div:hover { color: #fff; cursor: pointer; }
+        .br-sub-navbar div.active { color: #d93838; border-bottom: 2px solid #d93838; height: 100%; display: flex; align-items: center; }
+
+        /* Инфо-подсказка */
+        .hint-box {
+            background-color: #242526;
+            border-left: 4px solid #d93838;
+            padding: 12px 20px;
+            margin: 15px;
+            width: calc(100% - 30px);
+            border-radius: 0 6px 6px 0;
+            font-size: 12px;
+            color: #b0b3b8;
+        }
+        .hint-box b { color: #ffffff; }
+
+        /* Контейнер профиля на всю ширину */
+        .profile-container {
+            width: calc(100% - 30px);
+            margin: 15px auto;
+            background-color: #242526;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            border: 1px solid #323335;
+        }
+        
+        /* Баннер */
+        .profile-banner {
+            width: 100%;
+            height: 0;
+            padding-bottom: 22%; 
+            background-color: #1a1a1a;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        /* Основной блок под баннером */
+        .profile-header-main {
+            padding: 0 25px 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: -75px;
+            position: relative;
+            z-index: 2;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .profile-user-block {
+            display: flex;
+            align-items: flex-end;
+            gap: 20px;
+        }
+        
+        /* Аватарка */
+        .avatar-wrapper {
+            width: 160px;
+            height: 160px;
+            border-radius: 4px;
+            border: 5px solid #242526;
+            background-color: #333;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+        }
+        
+        .user-info { margin-bottom: 5px; }
+        .username {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            word-break: break-all;
+        }
+        .user-role {
+            display: inline-block;
+            background-color: #3a3b3c;
+            color: #e4e6eb;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 11px;
+            margin-top: 5px;
+            font-weight: bold;
+            border: 1px solid #4e4f50;
+        }
+
+        /* Статистика */
+        .profile-stats {
+            display: flex;
+            background-color: #1b1c1d;
+            border: 1px solid #323335;
+            border-radius: 4px;
+            text-align: center;
+        }
+        .stat-item {
+            padding: 10px 25px;
+            border-right: 1px solid #323335;
+        }
+        .stat-item:last-child { border-right: none; }
+        .stat-value { font-size: 16px; font-weight: bold; color: #ffffff; }
+        .stat-label { font-size: 11px; color: #8c939d; margin-top: 2px; text-transform: uppercase; }
+
+        /* Вкладки */
+        .profile-tabs {
+            background-color: #1e1f20;
+            border-top: 1px solid #323335;
+            display: flex;
+            padding: 0 25px;
+            gap: 25px;
+            font-size: 13px;
+            font-weight: bold;
+            overflow-x: auto;
+        }
+        .profile-tab {
+            padding: 12px 0;
+            color: #8c939d;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            white-space: nowrap;
+        }
+        .profile-tab.active {
+            color: #d93838;
+            border-bottom-color: #d93838;
+        }
+
+        /* Отзывы игроков (внизу) */
+        .reviews-section {
+            width: calc(100% - 30px);
+            margin: 0 auto 25px auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 12px;
+        }
+        .review-card {
+            background-color: #242526;
+            border: 1px solid #323335;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #969696;
+        }
+        .review-card b { color: #e4e6eb; }
+
+        @media (max-width: 768px) {
+            .profile-header-main { flex-direction: column; align-items: flex-start; margin-top: -50px; }
+            .profile-stats { width: 100%; justify-content: space-around; }
+            .stat-item { padding: 8px 10px; border-right: none; }
+            .avatar-wrapper { width: 115px; height: 115px; }
+            .br-sub-navbar { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Панель управления -->
+    <div class="control-panel">
+        <input type="text" id="nameInput" placeholder="Введите ваш ник..." oninput="updateName()">
+        <label>📂 Выбрать баннер<input type="file" id="bannerInput" accept="image/*"></label>
+        <label>📂 Выбрать аву<input type="file" id="avatarInput" accept="image/*"></label>
+    </div>
+
+    <!-- Шапка форума -->
+    <div class="br-navbar">
+        <img src="https://i.ibb.co/fdbRLSSn/temp-Ag-ACAg-IAAxk-BAAID92q-Et-G1x-LVNG24v-Ufz-SYa-VTZu5w-PAAIo-Jmsbu-GQg-SCCv1vqay-18-AQADAg-ADe-QAD.jpg" alt="BLACK RUSSIA" class="br-logo-img">
+        <div class="br-search-box">🔍 Поиск...</div>
+    </div>
+    
+    <div class="br-sub-navbar">
+        <div>ГЛАВНАЯ</div>
+        <div class="active">ФОРУМЫ</div>
+        <div>ЧТО НОВОГО?</div>
+        <div>ПОЛЬЗОВАТЕЛИ</div>
+    </div>
+
+    <!-- Инфо-подсказка -->
+    <div class="hint-box">
+        <b>💡 Примерочная форума:</b> Загрузи баннер и аватарку, чтобы в реальном времени увидеть идеальное сочетание в точности как на официальном сайте Блек Раша! <i>(Кликни на область баннера или аватара, чтобы выбрать файл).</i>
+    </div>
+
+    <!-- Профиль -->
+    <div class="profile-container">
+        <div class="profile-banner" id="bannerPreview" onclick="setActive('banner')" title="Нажмите, чтобы выбрать баннер"></div>
+        
+        <div class="profile-header-main">
+            <div class="profile-user-block">
+                <div class="avatar-wrapper" id="avatarPreview" onclick="setActive('avatar')" title="Нажмите, чтобы выбрать аватарку"></div>
+                <div class="user-info">
+                    <div class="username" id="displayUsername">Murad Adamson 🥷</div>
+                    <div class="user-role">Пользователь</div>
+                </div>
+            </div>
+
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <div class="stat-value">850</div>
+                    <div class="stat-label">Сообщения</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">520</div>
+                    <div class="stat-label">Реакции</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">93</div>
+                    <div class="stat-label">Баллы</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-tabs">
+            <div class="profile-tab active">СООБЩЕНИЯ ПРОФИЛЯ</div>
+            <div class="profile-tab">ПОСЛЕДНЯЯ АКТИВНОСТЬ</div>
+            <div class="profile-tab">ПУБЛИКАЦИИ</div>
+            <div class="profile-tab">ИНФОРМАЦИЯ</div>
+        </div>
+    </div>
+
+    <!-- Отзывы игроков (внизу) -->
+    <div class="reviews-section">
+        <div class="review-card">
+            <b>Anonymous_228:</b> «Имбища полная! Наконец-то не придется гадать, как баннер с авой сочетаются 🔥»
+        </div>
+        <div class="review-card">
+            <b>Egor_Kavkazsky:</b> «Ради такой темы стоит залететь на форум. Оформление пушка, автор красавчик 😎»
+        </div>
+    </div>
+
+    <script>
+        let activeTarget = 'banner';
+        function setActive(target) { activeTarget = target; }
+        
+        function updateName() {
+            const input = document.getElementById('nameInput').value;
+            document.getElementById('displayUsername').innerText = input.trim() ? input + " 🥷" : "Murad Adamson 🥷";
+        }
+
+        document.getElementById('bannerInput').addEventListener('change', (e) => loadFile(e.target.files[0], 'banner'));
+        document.getElementById('avatarInput').addEventListener('change', (e) => loadFile(e.target.files[0], 'avatar'));
+
+        window.addEventListener('paste', function(e) {
+            const items = (e.clipboardData || e.originalEvent.clipboardData).items;
+            for (let item of items) {
+                if (item.type.indexOf('image') !== -1) {
+                    loadFile(item.getAsFile(), activeTarget);
+                    break;
+                }
+            }
+        });
+
+        function loadFile(file, target) {
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    document.getElementById(target + 'Preview').style.backgroundImage = 'url(' + e.target.result + ')';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function sendHeight() {
+            const height = document.body.scrollHeight;
+            window.parent.postMessage({sentHeight: height}, '*');
+        }
+        window.addEventListener('load', sendHeight);
+        window.addEventListener('resize', sendHeight);
+        setInterval(sendHeight, 500);
+    </script>
+</body>
+</html>
